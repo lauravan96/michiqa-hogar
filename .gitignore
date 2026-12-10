@@ -155,3 +155,6 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Notas privadas del proyecto (planeacion y verificacion en curso). Nunca se suben.
+privado/
