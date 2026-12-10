@@ -9,10 +9,13 @@ La carpeta privado/ (ignorada por Git) tiene notas internas de planeación y ver
 ## Stack (no agregar dependencias fuera de esta lista sin justificarlo y preguntar)
 - Node 26 LTS (.nvmrc), npm workspaces: api/, web/, tests/
 - TypeScript estricto en todo
-- api: Express, better-sqlite3 (SQL directo, sin ORM), zod, bcryptjs, jsonwebtoken, dotenv, tsx
+- api: Express, better-sqlite3 (SQL directo, sin ORM), zod, bcryptjs, jsonwebtoken, dotenv
+- TypeScript se ejecuta con el soporte nativo de Node 26 (sin tsx)
 - web: React + Vite + React Router, CSS simple (sin Tailwind ni librerías de UI)
 - tests: @playwright/test, @axe-core/playwright
 - Puertos: API 3001, web 5173 (proxy de Vite /api → 3001)
+- Desarrollo: npm run dev ejecuta web/dev.ts, que levanta la API y Vite en un solo proceso. Playwright reutiliza ese servidor en local (reuseExistingServer: !process.env.CI) y levanta uno nuevo en CI.
+- Scripts pendientes de implementar deben terminar con código de salida 1, nunca simular éxito.
 
 ## Reglas obligatorias
 1. Compatibilidad Windows/Mac: nada de rm -rf, cp ni VAR=valor comando en scripts. Usa scripts de Node, dotenv y path.join. La ruta del proyecto puede tener espacios: entrecomilla siempre las rutas.
@@ -24,12 +27,13 @@ La carpeta privado/ (ignorada por Git) tiene notas internas de planeación y ver
    Validar con zod quitando espacios al inicio y al final (trim) antes de medir la longitud.
 6. Seguridad del contenido: no renderizar HTML que venga de datos (prohibido dangerouslySetInnerHTML). Los párrafos se separan por línea en blanco.
 7. Accesibilidad (WCAG 2.2 AA): etiqueta visible en cada campo; errores en texto junto al campo, enlazados con aria-describedby y aria-invalid; al fallar un envío, el foco va al primer error; mensajes de estado en una región aria-live="polite"; foco visible; todo operable con teclado; objetivos táctiles de al menos 24×24 px; contraste de al menos 4,5:1; una columna funcional desde 320 px; grupos de opciones con fieldset y legend; enlaces externos con target="_blank", rel="noopener" y el texto "(abre en una pestaña nueva)".
-8. Textos de la interfaz en español.
+8. Idioma según la capa: commits, Issues, pull requests y comentarios en GitHub en inglés; docs/, README y textos de la interfaz en español. No mezclar idiomas dentro de una misma capa.
 9. data-testid: en kebab-case, según el catálogo de abajo. No cambiar los existentes sin avisar.
 10. Cambios pequeños y enfocados en la tarea pedida. No modificar carpetas que la tarea no menciona.
 11. Al terminar cada tarea: lista los archivos creados o modificados, los comandos para verificarla y explica en lenguaje simple las decisiones que tomaste (la dueña del proyecto es QA, no desarrolladora).
 12. Costo cero: no agregar servicios, APIs, dependencias ni herramientas de pago o que pidan tarjeta de crédito. Si algo lo requiere, detente y pregunta.
 13. Mensajes de commit en inglés con el formato Conventional Commits (feat:, fix:, docs:, test:, chore:, ci:, refactor:). Cuando sugieras un mensaje de commit, que sea en inglés, en imperativo y de máximo 72 caracteres en la primera línea.
+14. Nunca leas, muestres ni copies el contenido de .env. Para conocer las variables usa .env.example.
 
 ## Catálogo de data-testid
 Inicio: aviso-no-oficial, aviso-no-veterinario, aviso-gratis, aviso-decision-entidad, aviso-sin-datos, enlace-portal-municipal, enlace-capa, ir-lecciones, ir-quiz

@@ -48,7 +48,7 @@ Ruta educativa gratuita para personas que quieren adoptar un gato en Ibagué. No
 - API con el request de Playwright: validaciones, 401, puntaje y que el quiz no exponga la respuesta correcta.
 - SQL: consultas directas a SQLite para comprobar intentos y métricas.
 - Accesibilidad automatizada con @axe-core/playwright (complementada con revisión manual de teclado y zoom).
-- CI en GitHub Actions en cada push, con el reporte HTML como artefacto.
+- CI en GitHub Actions en cada push a la rama main y en cada pull request, con el reporte HTML como artefacto.
 
 ## D. Fuera del MVP
 

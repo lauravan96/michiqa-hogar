@@ -158,3 +158,14 @@ vite.config.ts.timestamp-*
 
 # Notas privadas del proyecto (planeacion y verificacion en curso). Nunca se suben.
 privado/
+
+# Base de datos, compilación y resultados de pruebas
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+/data/
+dist/
+playwright-report/
+test-results/

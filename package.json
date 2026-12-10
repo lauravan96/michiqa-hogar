@@ -1,0 +1,23 @@
+{
+  "name": "michiqa-hogar",
+  "private": true,
+  "workspaces": ["api", "web", "tests"],
+  "engines": {
+    "node": ">=26 <27"
+  },
+  "scripts": {
+    "dev": "node web/dev.ts",
+    "build": "npm run build --workspace api --workspace web",
+    "typecheck": "npm run typecheck --workspaces",
+    "db:reset": "node -e \"console.log('El reinicio de la base de datos se implementará cuando se agregue SQLite.'); process.exit(1)\"",
+    "test": "npm run test:e2e",
+    "test:api": "node -e \"console.log('La suite de API está pendiente. La prueba de humo de npm test ya verifica /api/salud.'); process.exit(1)\"",
+    "test:e2e": "npm run test --workspace tests",
+    "test:a11y": "node -e \"console.log('Las pruebas automatizadas de accesibilidad todavía están pendientes.'); process.exit(1)\"",
+    "report": "npm run report --workspace tests"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "typescript": "^5.9.0"
+  }
+}
