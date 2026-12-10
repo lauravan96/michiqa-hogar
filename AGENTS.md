@@ -29,6 +29,7 @@ La carpeta privado/ (ignorada por Git) tiene notas internas de planeación y ver
 10. Cambios pequeños y enfocados en la tarea pedida. No modificar carpetas que la tarea no menciona.
 11. Al terminar cada tarea: lista los archivos creados o modificados, los comandos para verificarla y explica en lenguaje simple las decisiones que tomaste (la dueña del proyecto es QA, no desarrolladora).
 12. Costo cero: no agregar servicios, APIs, dependencias ni herramientas de pago o que pidan tarjeta de crédito. Si algo lo requiere, detente y pregunta.
+13. Mensajes de commit en inglés con el formato Conventional Commits (feat:, fix:, docs:, test:, chore:, ci:, refactor:). Cuando sugieras un mensaje de commit, que sea en inglés, en imperativo y de máximo 72 caracteres en la primera línea.
 
 ## Catálogo de data-testid
 Inicio: aviso-no-oficial, aviso-no-veterinario, aviso-gratis, aviso-decision-entidad, aviso-sin-datos, enlace-portal-municipal, enlace-capa, ir-lecciones, ir-quiz
