@@ -6,12 +6,12 @@ import { z } from '../validacion.ts';
 const totalPreguntas = 5;
 const umbralAprobacion = 3;
 
-const id = z.int('Debe ser un número entero.');
+const id = z.int('Debe ser un número entero');
 const intento = z.object({
   respuestas: z.array(z.object({ preguntaId: id, opcionId: id }))
-    .length(totalPreguntas, 'Debe haber exactamente 5 respuestas.')
+    .length(totalPreguntas, 'Debe haber exactamente 5 respuestas')
     .refine((respuestas) => new Set(respuestas.map(({ preguntaId }) => preguntaId)).size === respuestas.length,
-      'Cada pregunta debe aparecer una sola vez.'),
+      'Cada pregunta debe aparecer una sola vez'),
 });
 
 type Respuesta = z.infer<typeof intento>['respuestas'][number];
@@ -55,6 +55,10 @@ export function rutasQuiz(conexion: typeof db): Router {
     if (preguntasActuales.length !== totalPreguntas || preguntasActuales.some(({ id }) => !idsEnviados.has(id))) {
       return { estado: 409 } as const;
     }
+    const buscarOpcion = conexion.prepare<[number]>('SELECT id FROM opciones WHERE id = ?');
+    if (respuestas.some(({ opcionId }) => !buscarOpcion.get(opcionId))) {
+      return { estado: 409 } as const;
+    }
 
     const buscarCorreccion = conexion.prepare<[number, number], Correccion>(`
       SELECT p.explicacion, p.fuente, elegida.es_correcta AS acierto,
@@ -67,14 +71,14 @@ export function rutasQuiz(conexion: typeof db): Router {
     for (const [indice, { preguntaId, opcionId }] of respuestas.entries()) {
       const correccion = buscarCorreccion.get(opcionId, preguntaId);
       if (!correccion) {
-        return { estado: 400, campo: `respuestas.${indice}.opcionId`, motivo: 'La opción debe pertenecer a su pregunta.' } as const;
+        return { estado: 400, campo: `respuestas.${indice}.opcionId`, motivo: 'La opción debe pertenecer a su pregunta' } as const;
       }
       const { acierto, ...retro } = correccion;
       correcciones.push({ ...retro, preguntaId, opcionElegidaId: opcionId, acerto: acierto === 1 });
     }
 
     const retroalimentacion = correcciones.map(({ opcionCorrectaId, ...retro }) => {
-      if (opcionCorrectaId === null) throw new Error('Una pregunta del quiz no tiene opción correcta.');
+      if (opcionCorrectaId === null) throw new Error('Una pregunta del quiz no tiene opción correcta');
       return { ...retro, opcionCorrectaId };
     });
     const puntaje = retroalimentacion.filter(({ acerto }) => acerto).length;

@@ -13,14 +13,7 @@ export default defineConfig({
     ['html', { outputFolder: fileURLToPath(new URL('playwright-report', raiz)), open: 'never' }],
   ],
   use: { baseURL },
-  webServer: {
-    command: 'node web/dev.ts',
-    cwd: fileURLToPath(raiz),
-    url: `${baseURL}/api/salud`,
-    reuseExistingServer: !process.env.CI,
-    gracefulShutdown: { signal: 'SIGTERM', timeout: 5_000 },
-    stderr: 'pipe',
-  },
+  globalSetup: './servidor.ts',
   projects: [
     { name: 'escritorio', use: { ...devices['Desktop Chrome'] } },
     { name: 'movil', use: { ...devices['Pixel 7'] } },

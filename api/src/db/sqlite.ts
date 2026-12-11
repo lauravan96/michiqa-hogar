@@ -7,7 +7,7 @@ export const tablas = ['respuestas_intento', 'intentos', 'opciones', 'preguntas'
 
 export class BaseNoInicializada extends Error {
   constructor() {
-    super('La base de datos no está inicializada. Ejecuta npm run db:reset.');
+    super('La base de datos no está inicializada. Ejecuta npm run db:reset');
   }
 }
 

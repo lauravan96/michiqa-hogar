@@ -33,7 +33,7 @@ export function sembrar(db: Database.Database, usuario: string, hashContrasena: 
   for (const { leccionSlug, correcta, opciones, ...pregunta } of preguntas) {
     const leccionId = idsLecciones.get(leccionSlug);
     if (leccionId === undefined) {
-      throw new Error(`No existe la lección ${leccionSlug}.`);
+      throw new Error(`No existe la lección ${leccionSlug}`);
     }
 
     const preguntaId = insertarPregunta.run({ leccionId, ...pregunta }).lastInsertRowid;

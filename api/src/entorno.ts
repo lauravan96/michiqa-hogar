@@ -10,7 +10,7 @@ if (variables.some((variable) => process.env[variable] === undefined)) {
   config({ path: resolve(raizRepositorio, '.env'), quiet: true });
 }
 
-export const obligatoria = z.string('Es obligatoria.').trim().min(1, 'Es obligatoria.');
+export const obligatoria = z.string('Es obligatoria').trim().min(1, 'Es obligatoria');
 
 export function rutaBaseDatos(ruta: string): string {
   return resolve(raizRepositorio, ruta);
