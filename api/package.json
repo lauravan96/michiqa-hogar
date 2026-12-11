@@ -4,15 +4,19 @@
   "type": "module",
   "scripts": {
     "build": "tsc",
+    "db:reset": "node src/db/reset.ts",
     "typecheck": "tsc --noEmit",
     "start": "node dist/index.js"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
     "dotenv": "^17.2.0",
     "express": "^5.1.0",
     "zod": "^4.1.0"
   },
   "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
     "@types/express": "^5.0.0"
   }
 }

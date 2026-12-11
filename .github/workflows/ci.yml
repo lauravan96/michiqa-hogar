@@ -28,6 +28,7 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: npm exec --workspace tests -- playwright install --with-deps chromium
+      - run: npm run db:reset
       - run: npm test
       - uses: actions/upload-artifact@v6
         if: ${{ always() }}

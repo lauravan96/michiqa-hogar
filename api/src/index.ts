@@ -1,12 +1,13 @@
 import { once } from 'node:events';
-import { fileURLToPath } from 'node:url';
-import { config } from 'dotenv';
 import express from 'express';
-import { z } from 'zod';
+import { cerrarHttp, registrarCierre } from './cierre.ts';
+import { BaseNoInicializada } from './db/sqlite.ts';
+import { obligatoria } from './entorno.ts';
+import { responderError, responderErrorInterno, responderErrorJson } from './errores.ts';
+import { rutasLecciones } from './rutas/lecciones.ts';
+import { rutasQuiz } from './rutas/quiz.ts';
+import { z } from './validacion.ts';
 
-config({ path: fileURLToPath(new URL('../../.env', import.meta.url)), quiet: true });
-
-const obligatoria = z.string('Es obligatoria.').trim().min(1, 'Es obligatoria.');
 const entorno = z.object({
   PORT: obligatoria.pipe(
     z.coerce.number<string>('Debe ser un número entero.')
@@ -28,17 +29,47 @@ if (!entorno.success) {
   process.exit(1);
 }
 
-const app = express();
-app.get('/api/salud', (_req, res) => {
-  res.json({ estado: 'ok' });
-});
+const puerto = entorno.data.PORT;
 
-app.use((_req, res) => {
-  res.status(404).json({
-    error: { codigo: 'NO_ENCONTRADO', mensaje: 'Ruta no encontrada.', campos: [] },
+export async function iniciarApi(): Promise<() => Promise<void>> {
+  const { db } = await import('./db/connection.ts').catch((error: unknown) => {
+    if (!(error instanceof BaseNoInicializada)) throw error;
+    console.error(error.message);
+    process.exit(1);
   });
-});
+  const app = express();
+  app.use(express.json({ limit: '10kb' }));
+  app.use(responderErrorJson);
+  app.get('/api/salud', (_req, res) => {
+    res.json({ estado: 'ok' });
+  });
 
-const api = app.listen(entorno.data.PORT, 'localhost');
-await once(api, 'listening');
-console.log(`API disponible en http://localhost:${entorno.data.PORT}`);
+  app.use('/api', rutasLecciones(db), rutasQuiz(db));
+  app.use((_req, res) => {
+    responderError(res, 404, 'Ruta no encontrada.');
+  });
+  app.use(responderErrorInterno);
+
+  try {
+    const api = app.listen(puerto, 'localhost');
+    await once(api, 'listening');
+    console.log(`API disponible en http://localhost:${puerto}`);
+
+    return async () => {
+      try {
+        await cerrarHttp(api);
+      } finally {
+        db.close();
+      }
+    };
+  } catch (error) {
+    db.close();
+    throw error;
+  }
+}
+
+if (import.meta.main) {
+  const inicio = iniciarApi();
+  registrarCierre(inicio);
+  await inicio;
+}

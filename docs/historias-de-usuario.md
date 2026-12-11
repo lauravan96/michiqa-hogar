@@ -10,11 +10,12 @@ Estado: aprobadas el 9 y 10 de diciembre de 2026.
 | R2 | Las opciones de una misma pregunta no pueden repetirse (se comparan sin tener en cuenta mayúsculas ni espacios). |
 | R3 | Fuente obligatoria, de 3 a 200 caracteres. |
 | R4 | Orden: número entero de 1 a 999. Si dos preguntas empatan, se ordena por ID. |
-| R5 | Si al enviar un intento el conjunto de preguntas ya no coincide con el quiz publicado, la API responde 409 y pide recargar el quiz. |
+| R5 | Si al enviar un intento el conjunto de preguntas no coincide con el quiz publicado vigente (porque una pregunta se despublicó, se eliminó o se agregó, o porque se envía un ID que no pertenece a ese quiz), la API responde 409 y pide recargar el quiz. Esta comprobación se hace después de validar la forma del envío (5 respuestas sin preguntas repetidas) y antes de validar las opciones. |
 | R6 | Logout con JWT: el token se borra en el navegador, pero en el servidor sigue siendo válido hasta que vence. Limitación conocida y documentada. |
 | R7 | Las preguntas de práctica y las del quiz van en la misma tabla, con un campo tipo (practica o quiz). El quiz solo toma las de tipo quiz. |
 | R8 | Cada opción tiene como máximo 150 caracteres. |
 | R9 | Una pregunta con intentos solo permite cambiar su estado y su orden. Para cambiar contenido se crea una pregunta nueva y la anterior pasa a borrador. |
+| R10 | Si una lección tiene varias preguntas de práctica publicadas, se muestra la primera según su orden y, si empatan, según su ID. |
 
 Umbral de aprobación del quiz: 3 de 5.
 Métricas: porcentajes redondeados a entero.
@@ -222,14 +223,19 @@ Escenario: registro anónimo
   Y ninguna tabla tiene columnas de nombre, correo, IP ni user-agent
 
 Escenario: envío inválido directo a la API
-  Cuando envío menos de 5 respuestas, una pregunta repetida,
-    un ID de pregunta que no existe o una opción que pertenece a otra pregunta
+  Cuando envío menos de 5 respuestas, una pregunta repetida
+    o una opción que pertenece a otra pregunta
   Entonces la API devuelve 400 y no guarda ningún intento
 
 Escenario: el quiz cambió mientras respondía (R5)
-  Dado que una pregunta se despublicó después de que cargué el quiz
+  Dado que una pregunta se despublicó o se eliminó después de que cargué el quiz
   Cuando envío las respuestas
   Entonces la API devuelve 409 y veo "El quiz se actualizó; vuelve a cargarlo"
+  Y no se guarda ningún intento
+
+Escenario: pregunta que no pertenece al quiz vigente (R5)
+  Cuando envío 5 respuestas sin repetir y una de ellas tiene un preguntaId que no existe
+  Entonces la API devuelve 409
 ```
 
 ### HU-08 (F3) Quiz no disponible
@@ -283,6 +289,11 @@ Escenario: práctica con retroalimentación
 Escenario: práctica sin selección
   Cuando presiono "Comprobar" sin elegir una opción
   Entonces veo un error en texto
+
+Escenario: fuente sin URL verificada
+  Dado que una fuente tiene url "pendiente" (o cualquier valor que no empiece por https://)
+  Cuando abro la lección
+  Entonces veo la fuente como texto, sin enlace
 
 Escenario: lección inexistente
   Cuando abro /lecciones/no-existe
