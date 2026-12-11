@@ -14,7 +14,7 @@ La carpeta privado/ (ignorada por Git) tiene notas internas de planeación y ver
 - web: React + Vite + React Router, CSS simple (sin Tailwind ni librerías de UI)
 - tests: @playwright/test, @axe-core/playwright
 - Puertos: API 3001, web 5173 (proxy de Vite /api → 3001)
-- Desarrollo: npm run dev ejecuta web/dev.ts, que levanta la API y Vite en un solo proceso. Playwright reutiliza ese servidor en local (reuseExistingServer: !process.env.CI) y levanta uno nuevo en CI.
+- Desarrollo: npm run dev ejecuta web/dev.ts, que levanta la API y Vite en un solo proceso. Las pruebas de Playwright usan tests/servidor.ts (globalSetup): en local reutilizan el servidor si ya está activo y, si no, lo inician; en CI nunca reutilizan y fallan si el puerto ya está ocupado. Para iniciarlo, lanzan web/dev.ts como proceso hijo con canal IPC y lo cierran desconectando ese canal, lo que funciona igual en Windows y Linux.
 - Scripts pendientes de implementar deben terminar con código de salida 1, nunca simular éxito.
 
 ## Reglas obligatorias

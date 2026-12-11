@@ -10,11 +10,11 @@ Estado: aprobadas el 9 y 10 de diciembre de 2026.
 | R2 | Las opciones de una misma pregunta no pueden repetirse (se comparan sin tener en cuenta mayúsculas ni espacios). |
 | R3 | Fuente obligatoria, de 3 a 200 caracteres. |
 | R4 | Orden: número entero de 1 a 999. Si dos preguntas empatan, se ordena por ID. |
-| R5 | Si al enviar un intento el conjunto de preguntas no coincide con el quiz publicado vigente (porque una pregunta se despublicó, se eliminó o se agregó, o porque se envía un ID que no pertenece a ese quiz), la API responde 409 y pide recargar el quiz. Esta comprobación se hace después de validar la forma del envío (5 respuestas sin preguntas repetidas) y antes de validar las opciones. |
+| R5 | Si al enviar un intento el conjunto de preguntas no coincide con el quiz publicado vigente (porque una pregunta se despublicó, se eliminó o se agregó, o porque se envía un ID que no pertenece a ese quiz), la API responde 409 y pide recargar el quiz. Esta comprobación se hace después de validar la forma del envío (5 respuestas sin preguntas repetidas) y antes de validar las opciones. También responde 409 si un opcionId no existe (por ejemplo, porque la pregunta se editó y sus opciones se recrearon). Si la opción existe pero pertenece a otra pregunta, responde 400. |
 | R6 | Logout con JWT: el token se borra en el navegador, pero en el servidor sigue siendo válido hasta que vence. Limitación conocida y documentada. |
 | R7 | Las preguntas de práctica y las del quiz van en la misma tabla, con un campo tipo (practica o quiz). El quiz solo toma las de tipo quiz. |
 | R8 | Cada opción tiene como máximo 150 caracteres. |
-| R9 | Una pregunta con intentos solo permite cambiar su estado y su orden. Para cambiar contenido se crea una pregunta nueva y la anterior pasa a borrador. |
+| R9 | Una pregunta con intentos solo permite cambiar su estado y su orden. Para cambiar contenido se crea una pregunta nueva y la anterior pasa a borrador. Si el envío cambia el contenido, el 409 tiene prioridad sobre la validación de límites de ese contenido. |
 | R10 | Si una lección tiene varias preguntas de práctica publicadas, se muestra la primera según su orden y, si empatan, según su ID. |
 
 Umbral de aprobación del quiz: 3 de 5.
@@ -145,6 +145,7 @@ Escenario: pregunta con intentos (R9)
   Y solo puedo cambiar el estado y el orden
   Cuando intento cambiar el contenido directamente en la API
   Entonces la API devuelve 409 y la pregunta no cambia
+  Y también devuelve 409, no 400, aunque el contenido nuevo no cumpla los límites
 
 Escenario: pregunta inexistente
   Cuando hago PUT a /api/preguntas/99999
@@ -236,6 +237,12 @@ Escenario: el quiz cambió mientras respondía (R5)
 Escenario: pregunta que no pertenece al quiz vigente (R5)
   Cuando envío 5 respuestas sin repetir y una de ellas tiene un preguntaId que no existe
   Entonces la API devuelve 409
+
+Escenario: opción que ya no existe (R5)
+  Dado que una pregunta se editó después de que cargué el quiz y sus opciones cambiaron
+  Cuando envío una respuesta con un opcionId que ya no existe
+  Entonces la API devuelve 409 y veo "El quiz se actualizó; vuelve a cargarlo"
+  Y no se guarda ningún intento
 ```
 
 ### HU-08 (F3) Quiz no disponible

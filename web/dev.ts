@@ -45,6 +45,7 @@ const inicio = iniciarDesarrollo();
 registrarCierre(inicio);
 try {
   await inicio;
+  if (process.connected) process.send?.('listo');
 } catch (error) {
   console.error('No se pudo iniciar la web.', error);
   process.exit(1);

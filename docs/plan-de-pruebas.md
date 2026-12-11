@@ -27,7 +27,7 @@ Principio: cada regla de negocio se prueba **en el nivel más bajo posible** (AP
 - Windows (PC) y macOS (MacBook) para la ejecución local.
 
 ### 1.3 Datos de prueba
-- Base de pruebas separada (`DB_PATH` de prueba), reiniciada y cargada con la semilla **antes de cada ejecución** (global setup).
+- Base de pruebas separada (`DB_PATH` de prueba), reiniciada y cargada con la semilla **antes de cada ejecución** (global setup). Estado actual: en CI lo hace `npm run db:reset` antes de `npm test`; el reinicio dentro de `tests/servidor.ts` se agrega junto con la suite de pruebas.
 - Casos límite (textos de 9, 10, 300 y 301 caracteres, opciones repetidas, etc.) en `tests/data/`, nunca en la semilla pública.
 - Las pruebas que crean datos (preguntas, intentos) los generan con textos únicos para no depender del orden de ejecución.
 - Credenciales de administración de prueba solo por variables de entorno. Nunca se leen de `.env` ni se escriben en el código.
@@ -50,7 +50,7 @@ Principio: cada regla de negocio se prueba **en el nivel más bajo posible** (AP
 | Riesgo | Mitigación |
 |---|---|
 | Pruebas intermitentes por datos compartidos | Base reiniciada por ejecución y datos únicos por prueba |
-| Puertos ocupados en Windows | Ya resuelto en P1 (`reuseExistingServer`, `gracefulShutdown`) |
+| Puertos ocupados en Windows | Resuelto en P4+P5 con `tests/servidor.ts`: el servidor de pruebas se cierra por el canal IPC y no depende de `taskkill` |
 | `test.only` olvidado | `forbidOnly` en CI |
 | axe da falsa sensación de cobertura | axe complementa, no reemplaza, la revisión manual de teclado y zoom |
 | Diferencias de redondeo entre API y SQL | Casos explícitos de 1/2 (50 %) y 1/3 (33 %) |
@@ -122,11 +122,11 @@ Page Objects: `InicioPage`, `LeccionPage`, `QuizPage`, `LoginPage`, `PreguntasPa
 | API-01 | HU-06 | GET /api/quiz | 5 preguntas; **sin** esCorrecta, explicacion ni fuente en toda la respuesta | Núcleo |
 | API-02 | HU-07 | POST /api/intentos con 2 y con 3 aciertos | aprobado false con 2 y true con 3; puntaje calculado por el servidor | Núcleo |
 | API-03 | HU-07 | POST /api/intentos inválidos: 4 respuestas, pregunta repetida, opción de otra pregunta | 400 en cada uno | Núcleo |
-| API-04 | R5 | Despublicar o eliminar una pregunta y enviar un intento con el quiz anterior; enviar un preguntaId inexistente | 409 en cada uno, sin guardar intento | Núcleo |
+| API-04 | R5 | Despublicar o eliminar una pregunta y enviar un intento con el quiz anterior; enviar un preguntaId inexistente; enviar un opcionId inexistente | 409 en cada uno, sin guardar intento | Núcleo |
 | API-05 | HU-01 | Login válido, contraseña incorrecta y usuario inexistente | 200; 401 y 401 con **cuerpo idéntico** | Núcleo |
 | API-06 | HU-02 | /api/preguntas y /api/metricas sin token, con token alterado y vencido | 401 | Después |
 | API-07 | HU-03 | Límites con datos de tests/data (enunciado, opciones, explicación, fuente, orden, tipo) | 400 con el campo y el motivo; 201 en los válidos | Después |
-| API-08 | R9 | PUT con cambio de contenido en una pregunta con intentos; PUT solo con cambio de estado | 409; 200 | Después |
+| API-08 | R9 | PUT con cambio de contenido en una pregunta con intentos (válido y fuera de límites); PUT solo con cambio de estado | 409 y 409; 200 | Después |
 | API-09 | HU-05 | DELETE de pregunta con intentos y sin intentos | 409; 204 | Después |
 | API-10 | HU-11 | GET /api/preguntas con filtros combinados y con estado inválido | Solo coincidencias; 400 | Después |
 | API-11 | R10 | Lección con dos prácticas publicadas con el mismo orden | GET /api/lecciones/:slug devuelve la de menor ID | Después |
