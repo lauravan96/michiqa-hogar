@@ -4,6 +4,10 @@ Estado: borrador. Cada dato se está verificando manualmente contra su fuente or
 
 Criterios: solo datos marcados como VERIFICADO en la investigación previa; sin contenido clínico; los datos de EE. UU. se identifican como tales; las fuentes se parafrasean, no se copian.
 
+Para las fuentes sin fecha de consulta explícita, se usa la fecha de consulta del informe de investigación, `2026-12-09`.
+
+Las URL de fuentes marcadas como `pendiente` se completan durante la verificación manual del contenido. Mientras tanto, la interfaz muestra esas fuentes como texto, sin enlace.
+
 ## Enlaces oficiales (F1)
 | data-testid | Texto | URL | Estado |
 |---|---|---|---|
@@ -38,9 +42,9 @@ Tener expectativas realistas importa: en estudios de refugios de Estados Unidos,
 Fuentes:
 | Entidad | Título | Fecha de publicación | URL |
 |---|---|---|---|
-| International Cat Care | Helping your new cat or kitten settle in | 2025-09-26 | Por completar desde el informe |
-| Slater, Weiss y Levy (JASV) | Shelter to Home: Surveys of Early Post-Adoption Experiences | 2026-02-23 | Por completar desde el informe |
-| Suchak y Mundschau (Animals) | When and Why Cats Are Returned to Shelters | 2023-01-09 | Por completar desde el informe |
+| International Cat Care | Helping your new cat or kitten settle in | 2025-09-26 | pendiente |
+| Slater, Weiss y Levy (JASV) | Shelter to Home: Surveys of Early Post-Adoption Experiences | 2026-02-23 | pendiente |
+| Suchak y Mundschau (Animals) | When and Why Cats Are Returned to Shelters | 2023-01-09 | pendiente |
 
 Práctica 1 (tipo practica, estado publicada, orden 1):
 - Enunciado: Según estudios de refugios en Estados Unidos, ¿cuándo ocurre cerca de la mitad de las devoluciones de gatos adoptados?
@@ -71,8 +75,8 @@ Esta ruta todavía no incluye la convivencia con perros, porque no encontramos u
 Fuentes:
 | Entidad | Título | Fecha de publicación | URL |
 |---|---|---|---|
-| International Cat Care | Introducing cats | 2025-11-28 | Por completar desde el informe |
-| Powell et al. (Scientific Reports) | Characterizing unsuccessful animal adoptions | 2021-04-13 | Por completar desde el informe |
+| International Cat Care | Introducing cats | 2025-11-28 | pendiente |
+| Powell et al. (Scientific Reports) | Characterizing unsuccessful animal adoptions | 2021-04-13 | pendiente |
 
 Práctica 2 (tipo practica, estado publicada, orden 2):
 - Enunciado: Si en tu hogar van a vivir dos gatos, ¿cuántos areneros conviene tener según la regla de "un recurso por gato más uno"?
@@ -103,14 +107,14 @@ Tener un gato sí tiene costos: alimento, arena y atención veterinaria. Como re
 Fuentes:
 | Entidad | Título | Fecha de publicación | URL |
 |---|---|---|---|
-| Alcaldía de Medellín | Requisitos para adoptar | 2026-01-16 | Por completar desde el informe |
-| Sparkes (JFMS) | Revisión sobre alergia y gatos en refugios | 2022-01-19 | Por completar desde el informe |
-| Fundación Fondos Silvestres | Formulario de adopción | s. f. (consulta 2026-12-09) | Por completar desde el informe |
-| Fundación 4huellitasbaq | Requisitos para adoptar | 2025-07-09 | Por completar desde el informe |
-| Alcaldía de Ibagué | CAPA supera las 200 esterilizaciones en 2026 | 2026-02-22 | Por completar desde el informe |
-| Alcaldía de Ibagué | Adopción en el CAPA (requisitos) | 2024-10-16 | Por completar desde el informe |
-| Alcaldía de Ibagué | Adopta un peludito en el CAPA | 2026-09-10 | Por completar desde el informe |
-| Universidad del Tolima | Resolución 089 de 2026 (tarifas) | 2026-02-03 | Por completar desde el informe |
+| Alcaldía de Medellín | Requisitos para adoptar | 2026-01-16 | pendiente |
+| Sparkes (JFMS) | Revisión sobre alergia y gatos en refugios | 2022-01-19 | pendiente |
+| Fundación Fondos Silvestres | Formulario de adopción | s. f. (consulta 2026-12-09) | pendiente |
+| Fundación 4huellitasbaq | Requisitos para adoptar | 2025-07-09 | pendiente |
+| Alcaldía de Ibagué | CAPA supera las 200 esterilizaciones en 2026 | 2026-02-22 | pendiente |
+| Alcaldía de Ibagué | Adopción en el CAPA (requisitos) | 2024-10-16 | pendiente |
+| Alcaldía de Ibagué | Adopta un peludito en el CAPA | 2026-09-10 | pendiente |
+| Universidad del Tolima | Resolución 089 de 2026 (tarifas) | 2026-02-03 | pendiente |
 
 Práctica 3 (tipo practica, estado publicada, orden 3):
 - Enunciado: Antes de adoptar, ¿qué conviene confirmar con las personas con quienes vives?

@@ -23,8 +23,9 @@ La carpeta privado/ (ignorada por Git) tiene notas internas de planeación y ver
 3. Privacidad: NO registrar peticiones (sin morgan ni logs de IP o user-agent), sin analítica, sin cookies de terceros. Nunca guardar datos personales de visitantes.
 4. Secretos: JWT_SECRET, ADMIN_USUARIO y ADMIN_CONTRASENA solo en .env. Mantener .env.example actualizado. Si falta una variable obligatoria, la app no arranca y muestra qué falta.
 5. API: JSON en camelCase, SQL en snake_case. Formato de error único:
-   { "error": { "codigo": "VALIDACION|NO_AUTORIZADO|NO_ENCONTRADO|CONFLICTO", "mensaje": "...", "campos": [{ "campo": "...", "motivo": "..." }] } }
-   Validar con zod quitando espacios al inicio y al final (trim) antes de medir la longitud.
+   { "error": { "codigo": "VALIDACION|NO_AUTORIZADO|NO_ENCONTRADO|CONFLICTO|ERROR_INTERNO", "mensaje": "...", "campos": [{ "campo": "...", "motivo": "..." }] } }
+   Validar con zod quitando espacios al inicio y al final (trim) antes de medir la longitud. Los mensajes de validación van en español.
+   Los errores inesperados responden 500 con codigo ERROR_INTERNO y un mensaje genérico, sin trazas, rutas internas ni detalles de la base de datos.
 6. Seguridad del contenido: no renderizar HTML que venga de datos (prohibido dangerouslySetInnerHTML). Los párrafos se separan por línea en blanco.
 7. Accesibilidad (WCAG 2.2 AA): etiqueta visible en cada campo; errores en texto junto al campo, enlazados con aria-describedby y aria-invalid; al fallar un envío, el foco va al primer error; mensajes de estado en una región aria-live="polite"; foco visible; todo operable con teclado; objetivos táctiles de al menos 24×24 px; contraste de al menos 4,5:1; una columna funcional desde 320 px; grupos de opciones con fieldset y legend; enlaces externos con target="_blank", rel="noopener" y el texto "(abre en una pestaña nueva)".
 8. Idioma según la capa: commits, Issues, pull requests y comentarios en GitHub en inglés; docs/, README y textos de la interfaz en español. No mezclar idiomas dentro de una misma capa.
@@ -34,6 +35,8 @@ La carpeta privado/ (ignorada por Git) tiene notas internas de planeación y ver
 12. Costo cero: no agregar servicios, APIs, dependencias ni herramientas de pago o que pidan tarjeta de crédito. Si algo lo requiere, detente y pregunta.
 13. Mensajes de commit en inglés con el formato Conventional Commits (feat:, fix:, docs:, test:, chore:, ci:, refactor:). Cuando sugieras un mensaje de commit, que sea en inglés, en imperativo y de máximo 72 caracteres en la primera línea.
 14. Nunca leas, muestres ni copies el contenido de .env. Para conocer las variables usa .env.example.
+15. Fuente única del contenido: docs/contenido.md es la fuente de verdad y api/src/db/contenido.ts debe coincidir exactamente con él. Si cambias uno, actualiza el otro en el mismo cambio y dilo en tu resumen.
+16. Revisiones de código: no ejecutes comandos que generen o modifiquen archivos (por ejemplo, tsc sin --noEmit). Si necesitas reproducir algo, descríbelo o usa comandos de solo lectura.
 
 ## Catálogo de data-testid
 Inicio: aviso-no-oficial, aviso-no-veterinario, aviso-gratis, aviso-decision-entidad, aviso-sin-datos, enlace-portal-municipal, enlace-capa, ir-lecciones, ir-quiz

@@ -9,7 +9,7 @@
     "dev": "node web/dev.ts",
     "build": "npm run build --workspace api --workspace web",
     "typecheck": "npm run typecheck --workspaces",
-    "db:reset": "node -e \"console.log('El reinicio de la base de datos se implementará cuando se agregue SQLite.'); process.exit(1)\"",
+    "db:reset": "npm run db:reset --workspace api",
     "test": "npm run test:e2e",
     "test:api": "node -e \"console.log('La suite de API está pendiente. La prueba de humo de npm test ya verifica /api/salud.'); process.exit(1)\"",
     "test:e2e": "npm run test --workspace tests",
