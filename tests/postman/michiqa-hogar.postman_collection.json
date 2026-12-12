@@ -1,0 +1,548 @@
+{
+  "info": {
+    "name": "michiqa-hogar-api",
+    "description": "Ejecuta la colección en orden con el entorno local. El intento usa la primera opción de cada pregunta recibida en el quiz. Para ejecutar los casos de autenticación y administración, completa usuario y contrasena en el entorno local.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (pm.response.code >= 400) {",
+          "    pm.test(\"El error tiene el formato unificado\", () => {",
+          "        const body = pm.response.json();",
+          "        pm.expect(body).to.have.all.keys(\"error\");",
+          "        pm.expect(body.error).to.have.all.keys(\"codigo\", \"mensaje\", \"campos\");",
+          "        pm.expect(body.error.codigo).to.be.oneOf([",
+          "            \"VALIDACION\", \"NO_AUTORIZADO\", \"NO_ENCONTRADO\", \"CONFLICTO\", \"ERROR_INTERNO\"",
+          "        ]);",
+          "        pm.expect(body.error.mensaje).to.be.a(\"string\").and.not.be.empty;",
+          "        pm.expect(body.error.campos).to.be.an(\"array\");",
+          "        for (const field of body.error.campos) {",
+          "            pm.expect(field).to.have.all.keys(\"campo\", \"motivo\");",
+          "            pm.expect(field.campo).to.be.a(\"string\").and.not.be.empty;",
+          "            pm.expect(field.motivo).to.be.a(\"string\").and.not.be.empty;",
+          "        }",
+          "    });",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "quizQuestionIds",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "quizFirstOptionIds",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "wrongPasswordResponse",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Público",
+      "item": [
+        {
+          "name": "GET /api/salud",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"El estado de la API es ok\", () => {",
+                  "    pm.expect(pm.response.json().estado).to.equal(\"ok\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/salud",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "salud"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /api/quiz",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.collectionVariables.unset(\"quizQuestionIds\");",
+                  "pm.collectionVariables.unset(\"quizFirstOptionIds\");",
+                  "",
+                  "pm.test(\"El quiz está disponible y entrega cinco preguntas con opciones\", () => {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.disponible).to.equal(true);",
+                  "    pm.expect(body.preguntas).to.be.an(\"array\").with.lengthOf(5);",
+                  "",
+                  "    const questionIds = [];",
+                  "    const firstOptionIds = [];",
+                  "    for (const question of body.preguntas) {",
+                  "        pm.expect(Number.isInteger(question.id)).to.equal(true);",
+                  "        pm.expect(question.opciones).to.be.an(\"array\").and.not.be.empty;",
+                  "        const firstOptionId = question.opciones[0].id;",
+                  "        pm.expect(Number.isInteger(firstOptionId)).to.equal(true);",
+                  "        questionIds.push(question.id);",
+                  "        firstOptionIds.push(firstOptionId);",
+                  "    }",
+                  "    pm.collectionVariables.set(\"quizQuestionIds\", JSON.stringify(questionIds));",
+                  "    pm.collectionVariables.set(\"quizFirstOptionIds\", JSON.stringify(firstOptionIds));",
+                  "});",
+                  "",
+                  "pm.test(\"API-01: la respuesta completa omite esCorrecta, explicacion y fuente\", () => {",
+                  "    const hiddenKeys = [\"esCorrecta\", \"explicacion\", \"fuente\"];",
+                  "",
+                  "    JSON.parse(pm.response.text(), (key, value) => {",
+                  "        pm.expect(hiddenKeys).not.to.include(key);",
+                  "        return value;",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/quiz",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "quiz"
+              ]
+            },
+            "description": "API-01 · El quiz entrega cinco preguntas sin revelar datos de corrección."
+          }
+        },
+        {
+          "name": "POST /api/intentos",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const questionIds = JSON.parse(pm.collectionVariables.get(\"quizQuestionIds\") || \"[]\");",
+                  "const firstOptionIds = JSON.parse(pm.collectionVariables.get(\"quizFirstOptionIds\") || \"[]\");",
+                  "if (questionIds.length !== 5 || firstOptionIds.length !== 5) {",
+                  "    throw new Error(\"Run GET /api/quiz before submitting an attempt.\");",
+                  "}",
+                  "",
+                  "const answers = questionIds.map((questionId, index) => ({",
+                  "    preguntaId: questionId,",
+                  "    opcionId: firstOptionIds[index]",
+                  "}));",
+                  "pm.variables.set(\"attemptBody\", JSON.stringify({ respuestas: answers }));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test(\"El puntaje es un entero entre 0 y 5\", () => {",
+                  "    const score = pm.response.json().puntaje;",
+                  "    pm.expect(Number.isInteger(score)).to.equal(true);",
+                  "    pm.expect(score).to.be.within(0, 5);",
+                  "});",
+                  "",
+                  "pm.test(\"El intento se aprueba con 3 puntos o más\", () => {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.aprobado).to.equal(body.puntaje >= 3);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/intentos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "intentos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{{attemptBody}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Autenticación",
+      "item": [
+        {
+          "name": "POST /api/auth/login — válido",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set(\"token\", \"\");",
+                  "pm.variables.set(\"loginBody\", JSON.stringify({",
+                  "    usuario: pm.environment.get(\"usuario\"),",
+                  "    contrasena: pm.environment.get(\"contrasena\")",
+                  "}));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"El inicio de sesión entrega un token\", () => {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.token).to.be.a(\"string\").and.not.be.empty;",
+                  "    if (pm.response.code === 200) {",
+                  "        pm.environment.set(\"token\", body.token);",
+                  "    }",
+                  "});",
+                  "",
+                  "pm.test(\"La sesión vence en ocho horas y expiraEn usa la fecha UTC\", () => {",
+                  "    const expiresAt = pm.response.json().expiraEn;",
+                  "    const responseTime = Date.parse(pm.response.headers.get(\"Date\"));",
+                  "    pm.expect(expiresAt).to.match(/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{3})?Z$/);",
+                  "    pm.expect(Date.parse(expiresAt)).to.be.closeTo(responseTime + 8 * 60 * 60 * 1000, 5000);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "API-05 · Guarda el token para la petición de administración.",
+            "body": {
+              "mode": "raw",
+              "raw": "{{loginBody}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "POST /api/auth/login — contraseña incorrecta",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset(\"wrongPasswordResponse\");",
+                  "const password = (pm.environment.get(\"contrasena\") || \"\").trim();",
+                  "const wrongPassword = password.startsWith(\"a\") ? \"b-invalid\" : \"a-invalid\";",
+                  "pm.variables.set(\"loginBody\", JSON.stringify({",
+                  "    usuario: pm.environment.get(\"usuario\"),",
+                  "    contrasena: wrongPassword",
+                  "}));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 401\", () => {",
+                  "    pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "pm.test(\"El código de error es NO_AUTORIZADO\", () => {",
+                  "    pm.expect(pm.response.json().error.codigo).to.equal(\"NO_AUTORIZADO\");",
+                  "});",
+                  "",
+                  "if (pm.response.code === 401) {",
+                  "    pm.collectionVariables.set(\"wrongPasswordResponse\", pm.response.text());",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "API-05 · Guarda el cuerpo para compararlo con el caso de usuario inexistente.",
+            "body": {
+              "mode": "raw",
+              "raw": "{{loginBody}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "POST /api/auth/login — usuario inexistente",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"loginBody\", JSON.stringify({",
+                  "    usuario: \"nonexistent-\" + pm.variables.replaceIn(\"{{$guid}}\"),",
+                  "    contrasena: pm.environment.get(\"contrasena\")",
+                  "}));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 401\", () => {",
+                  "    pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "pm.test(\"El código de error es NO_AUTORIZADO\", () => {",
+                  "    pm.expect(pm.response.json().error.codigo).to.equal(\"NO_AUTORIZADO\");",
+                  "});",
+                  "",
+                  "pm.test(\"API-05: el cuerpo es idéntico al del caso de contraseña incorrecta\", () => {",
+                  "    const previousResponse = pm.collectionVariables.get(\"wrongPasswordResponse\");",
+                  "    pm.expect(previousResponse, \"Ejecuta primero el caso de contraseña incorrecta\")",
+                  "        .to.be.a(\"string\").and.not.be.empty;",
+                  "    pm.expect(pm.response.text()).to.equal(previousResponse);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{{loginBody}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Administración",
+      "item": [
+        {
+          "name": "GET /api/preguntas — con token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"La respuesta contiene la lista de preguntas\", () => {",
+                  "    pm.expect(pm.response.json()).to.be.an(\"array\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/preguntas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "preguntas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /api/preguntas — sin token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 401\", () => {",
+                  "    pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "pm.test(\"El código de error es NO_AUTORIZADO\", () => {",
+                  "    pm.expect(pm.response.json().error.codigo).to.equal(\"NO_AUTORIZADO\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/preguntas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "preguntas"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
