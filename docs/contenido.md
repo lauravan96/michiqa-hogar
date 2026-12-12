@@ -100,9 +100,9 @@ Antes de adoptar, conversa con todas las personas con quienes vives: la decisió
 
 Revisa la seguridad de tu vivienda. Varias fundaciones de Colombia piden mallas en ventanas, balcones y terrazas antes de entregar un gato, para evitar caídas y escapes.
 
-En Ibagué, adoptar en el CAPA (Centro de Atención y Protección Animal) es gratis, y la Alcaldía advierte que nadie está autorizado a cobrar por una adopción. El CAPA entrega a los animales esterilizados y desparasitados. Entre los requisitos publicados están ser mayor de edad, presentar copia de la cédula y de un recibo de servicio público, y llevar un guacal para el gato.
+En Ibagué, adoptar en el CAPA (Centro de Atención y Protección Animal) es gratis, y el propio CAPA advierte que nadie está autorizado a cobrar por una adopción. El CAPA entrega a los animales esterilizados y con la vacuna contra la rabia; las demás vacunas corren por cuenta de quien adopta. Entre los requisitos están ser mayor de edad, presentar copia de la cédula y de un recibo de servicio público, y llevar un guacal y un collar para el gato.
 
-Tener un gato sí tiene costos: alimento, arena y atención veterinaria. Como referencia, el Hospital Veterinario de la Universidad del Tolima publicó para 2026 una tarifa de consulta general de COP 48.150 con cita y COP 57.430 sin cita. Estas tarifas pueden cambiar; consulta siempre la fuente actualizada.
+Tener un gato sí tiene costos: alimento, arena y atención veterinaria. Como referencia, el Hospital Veterinario de la Universidad del Tolima publicó para 2026 una tarifa de consulta general de COP 48.100 con cita previa y COP 57.400 sin cita previa, sin incluir materiales ni medicamentos. Estas tarifas pueden cambiar; consulta siempre la fuente actualizada.
 
 Fuentes:
 | Entidad | Título | Fecha de publicación | URL |
@@ -111,10 +111,12 @@ Fuentes:
 | Sparkes (JFMS) | Revisión sobre alergia y gatos en refugios | 2022-01-19 | pendiente |
 | Fundación Fondos Silvestres | Formulario de adopción | s. f. (consulta 2026-12-09) | pendiente |
 | Fundación 4huellitasbaq | Requisitos para adoptar | 2025-07-09 | pendiente |
-| Alcaldía de Ibagué | CAPA supera las 200 esterilizaciones en 2026 | 2026-02-22 | pendiente |
+| El Irreverente Ibagué | ¡No se deje engañar! CAPA no solicita dinero por procesos de adopción | 2026-02-03 | https://elirreverenteibague.com/no-se-deje-enganar-capa-no-solicita-dinero-por-procesos-de-adopcion/ |
 | Alcaldía de Ibagué | Adopción en el CAPA (requisitos) | 2024-10-16 | pendiente |
 | Alcaldía de Ibagué | Adopta un peludito en el CAPA | 2026-09-10 | pendiente |
-| Universidad del Tolima | Resolución 089 de 2026 (tarifas) | 2026-02-03 | pendiente |
+| Universidad del Tolima | Resolución 089 de 2026 (tarifas) | 2026-02-03 | https://aspirantes.ut.edu.co/images/posgrados/FCHA/Resoluci%C3%B3n_089_de_2026_de_Bienes_y_servicios.pdf |
+| CAPA Ibagué | Información suministrada por la línea oficial de atención | s. f. (consulta 2026-12-12) | sin URL |
+| Alcaldía de Ibagué | Ficha de adopción en el portal Mascotas Buscan Su Hogar | s. f. (consulta 2026-12-12) | https://mascotas.ibague.gov.co/adopcion/53 |
 
 Práctica 3 (tipo practica, estado publicada, orden 3):
 - Enunciado: Antes de adoptar, ¿qué conviene confirmar con las personas con quienes vives?
@@ -157,8 +159,8 @@ Q4 · Lección 3 · orden 4
 - A) Depende de la edad del gato
 - B) Nada: es gratis y nadie está autorizado a cobrar (correcta)
 - C) Una cuota simbólica para cubrir gastos
-- Explicación: La adopción en el CAPA es gratuita, y la Alcaldía advierte que nadie está autorizado a cobrar por ella. Si alguien te cobra, desconfía.
-- Fuente: Alcaldía de Ibagué, 22 feb 2026
+- Explicación: La adopción en el CAPA es gratuita, y el propio CAPA advierte que nadie está autorizado a cobrar por ella. Si alguien te cobra, desconfía.
+- Fuente: El Irreverente Ibagué, 3 feb 2026
 
 Q5 · Lección 3 · orden 5
 - Enunciado: Vives en un apartamento con ventanas y balcón sin protección. ¿Qué piden varias fundaciones antes de entregar un gato?
