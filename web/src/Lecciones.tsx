@@ -66,7 +66,7 @@ export function ListaLecciones() {
         )}
       </div>
       {consulta.estado === 'lista' && (
-        <ol className="lista-lecciones">
+        <ol className="lista-numerada">
           {consulta.datos.map(({ slug, titulo, resumen }) => (
             <li key={slug} className="panel">
               <h2><Link to={`/lecciones/${encodeURIComponent(slug)}`} data-testid={`leccion-item-${slug}`}>{titulo}</Link></h2>

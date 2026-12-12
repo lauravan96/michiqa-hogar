@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Link, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { Inicio } from './Inicio.tsx';
 import { DetalleLeccion, ListaLecciones } from './Lecciones.tsx';
 import { Quiz } from './Quiz.tsx';
@@ -32,10 +32,18 @@ function Aplicacion() {
       </header>
       <main className="contenedor" tabIndex={-1} ref={contenido} aria-labelledby="titulo-pagina">
         <Routes>
-          <Route path="/" element={<Inicio />} />
-          <Route path="/lecciones" element={<ListaLecciones />} />
-          <Route path="/lecciones/:slug" element={<DetalleLeccion />} />
-          <Route path="/quiz" element={<Quiz />} />
+          <Route element={<div className="columna-publica"><Outlet /></div>}>
+            <Route path="/" element={<Inicio />} />
+            <Route path="/lecciones" element={<ListaLecciones />} />
+            <Route path="/lecciones/:slug" element={<DetalleLeccion />} />
+            <Route path="/quiz" element={<Quiz />} />
+            <Route path="*" element={
+              <>
+                <TituloPagina sinNombreSitio>Página no encontrada</TituloPagina>
+                <Link className="boton secundario" to="/">Volver al inicio</Link>
+              </>
+            } />
+          </Route>
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin" element={<AdminProtegida />}>
             <Route path="preguntas" element={<ListaPreguntas />} />
@@ -43,12 +51,6 @@ function Aplicacion() {
             <Route path="preguntas/:id/editar" element={<EditarPregunta />} />
             <Route path="*" element={<Navigate to={rutaPreguntas} replace />} />
           </Route>
-          <Route path="*" element={
-            <>
-              <TituloPagina sinNombreSitio>Página no encontrada</TituloPagina>
-              <Link className="boton secundario" to="/">Volver al inicio</Link>
-            </>
-          } />
         </Routes>
       </main>
     </>

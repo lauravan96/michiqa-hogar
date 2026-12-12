@@ -5,6 +5,7 @@
   background: #f9f7f0;
   --acento: #235b48;
   --borde: #c7d3c8;
+  --ancho-lectura: 68ch;
 }
 
 *, *::before, *::after {
@@ -29,6 +30,10 @@ a {
   inline-size: min(100% - 2rem, 48rem);
   margin-inline: auto;
   overflow-wrap: anywhere;
+}
+
+.columna-publica {
+  max-width: var(--ancho-lectura);
 }
 
 .cabecera {
@@ -126,16 +131,25 @@ p {
   margin-block-start: 0.5rem;
 }
 
-.lista-lecciones {
-  padding-inline-start: 1.75rem;
+.lista-numerada {
+  padding-inline-start: 0;
+  list-style-position: inside;
 }
 
-.lista-lecciones li::marker {
+.lista-numerada > li::marker {
   font-weight: 700;
   color: var(--acento);
 }
 
-.lista-lecciones p {
+.lista-numerada > li > :is(h2, h3) {
+  display: inline;
+}
+
+.lista-numerada > li > :is(h2, h3) + p {
+  margin-block-start: 0.65rem;
+}
+
+.lista-numerada > .panel > p {
   margin-block-end: 0;
 }
 
@@ -143,10 +157,6 @@ p {
   display: inline-block;
   min-block-size: 24px;
   margin-block-end: 1rem;
-}
-
-.contenido-leccion {
-  max-inline-size: 68ch;
 }
 
 .practica fieldset, .quiz fieldset {
