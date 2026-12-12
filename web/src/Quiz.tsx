@@ -293,7 +293,7 @@ function IntentoQuiz({ preguntas, recargar }: { preguntas: Pregunta[]; recargar:
 
       {resultado && (
         <>
-          <ol>
+          <ol className="lista-numerada">
             {resultado.retroalimentacion.map((retro) => {
               const pregunta = preguntas.find(({ id }) => id === retro.preguntaId);
               const correcta = pregunta?.opciones.find(({ id }) => id === retro.opcionCorrectaId);
