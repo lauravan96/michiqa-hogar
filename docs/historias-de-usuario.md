@@ -150,6 +150,16 @@ Escenario: pregunta con intentos (R9)
 Escenario: pregunta inexistente
   Cuando hago PUT a /api/preguntas/99999
   Entonces la API devuelve 404
+
+Escenario: guardar sin cambios
+  Cuando abro la edición y presiono "Guardar pregunta" sin cambiar nada
+  Entonces veo "No hay cambios para guardar"
+  Y no se envía ninguna petición a la API
+  # Evita recrear opciones sin motivo, lo que invalidaría un quiz en curso (R5)
+
+Escenario: cancelar
+  Cuando presiono "Cancelar" en el formulario
+  Entonces vuelvo a la lista sin guardar nada
 ```
 
 ### HU-05 (F6) Eliminar una pregunta
@@ -314,6 +324,10 @@ Escenario: lección inexistente
 Escenario: filtros que se combinan
   Cuando filtro por lección 2 y estado "publicada"
   Entonces veo solo las preguntas que cumplen las dos condiciones
+
+Escenario: orden de la lista
+  Entonces primero aparecen las preguntas de tipo quiz, por orden y luego por ID (R4), como las ve el público
+  Y después las de práctica, por lección, luego por orden y luego por ID (R10)
 
 Escenario: sin resultados
   Cuando ningún registro cumple el filtro

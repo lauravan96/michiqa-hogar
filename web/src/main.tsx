@@ -1,10 +1,14 @@
 import { useEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Inicio } from './Inicio.tsx';
 import { DetalleLeccion, ListaLecciones } from './Lecciones.tsx';
 import { Quiz } from './Quiz.tsx';
 import { TituloPagina } from './TituloPagina.tsx';
+import { AdminLogin, AdminProtegida } from './admin/Sesion.tsx';
+import { ListaPreguntas } from './admin/ListaPreguntas.tsx';
+import { EditarPregunta, NuevaPregunta } from './admin/FormularioPregunta.tsx';
+import { rutaPreguntas } from './admin/api.ts';
 import './estilos.css';
 
 function Aplicacion() {
@@ -32,6 +36,13 @@ function Aplicacion() {
           <Route path="/lecciones" element={<ListaLecciones />} />
           <Route path="/lecciones/:slug" element={<DetalleLeccion />} />
           <Route path="/quiz" element={<Quiz />} />
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route path="/admin" element={<AdminProtegida />}>
+            <Route path="preguntas" element={<ListaPreguntas />} />
+            <Route path="preguntas/nueva" element={<NuevaPregunta />} />
+            <Route path="preguntas/:id/editar" element={<EditarPregunta />} />
+            <Route path="*" element={<Navigate to={rutaPreguntas} replace />} />
+          </Route>
           <Route path="*" element={
             <>
               <TituloPagina sinNombreSitio>Página no encontrada</TituloPagina>
