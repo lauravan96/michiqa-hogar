@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
 import { Inicio } from './Inicio.tsx';
 import { DetalleLeccion, ListaLecciones } from './Lecciones.tsx';
+import { Quiz } from './Quiz.tsx';
 import { TituloPagina } from './TituloPagina.tsx';
 import './estilos.css';
 
@@ -30,7 +31,7 @@ function Aplicacion() {
           <Route path="/" element={<Inicio />} />
           <Route path="/lecciones" element={<ListaLecciones />} />
           <Route path="/lecciones/:slug" element={<DetalleLeccion />} />
-          <Route path="/quiz" element={<TituloPagina>Quiz en preparación</TituloPagina>} />
+          <Route path="/quiz" element={<Quiz />} />
           <Route path="*" element={
             <>
               <TituloPagina sinNombreSitio>Página no encontrada</TituloPagina>

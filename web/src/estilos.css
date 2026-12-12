@@ -149,14 +149,14 @@ p {
   max-inline-size: 68ch;
 }
 
-.practica fieldset {
+.practica fieldset, .quiz fieldset {
   min-inline-size: 0;
   margin: 0 0 1rem;
   padding: 0;
   border: 0;
 }
 
-.practica legend {
+.practica legend, .quiz legend {
   max-inline-size: 100%;
   margin-block-end: 0.75rem;
   padding: 0;
@@ -223,4 +223,26 @@ p {
 
 .retro p:last-child {
   margin-block-end: 0;
+}
+
+.quiz .panel > fieldset {
+  margin: 0;
+}
+
+.quiz h3 {
+  margin-block: 0 0.65rem;
+  line-height: 1.3;
+}
+
+.quiz .resumen-quiz {
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+.quiz .boton[aria-disabled="true"], .quiz .boton:disabled {
+  border-color: #5b6267;
+  background: #e2e6e8;
+  color: #343a40;
+  cursor: not-allowed;
+  text-decoration: none;
 }

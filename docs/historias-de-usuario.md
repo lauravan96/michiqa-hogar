@@ -207,8 +207,8 @@ Escenario: puntaje calculado por el servidor
   Entonces la API calcula el puntaje y lo devuelve
 
 Escenario: límites de aprobación (umbral 3 de 5)
-  Entonces 0, 1 y 2 aciertos son "Aún no"
-  Y 3, 4 y 5 aciertos son "Aprobado"
+  Entonces 0, 1 y 2 aciertos son "Aún no apruebas", con el texto "Necesitas al menos 3 respuestas correctas de 5. Revisa la retroalimentación e intenta de nuevo."
+  Y 3, 4 y 5 aciertos son "Aprobado", con el texto "Respondiste bien al menos 3 de 5 preguntas."
   Y el resultado se anuncia como mensaje de estado
 
 Escenario: retroalimentación
