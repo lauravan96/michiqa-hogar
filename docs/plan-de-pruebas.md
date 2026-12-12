@@ -89,7 +89,7 @@ Formato resumido. Los pasos detallados se derivan de los criterios de cada histo
 | CP-11 | HU-05 | Eliminar pregunta sin intentos, cancelar y confirmar | Cancelar la conserva; confirmar la elimina | Media |
 | CP-12 | HU-05 | Eliminar pregunta con intentos | Mensaje que sugiere pasarla a borrador; no se elimina | Alta |
 | CP-13 | HU-06 | Quiz incompleto (4 de 5) | "Sin responder" en el resumen; no envía; foco en la pendiente | Alta |
-| CP-14 | HU-07 | Quiz con 2 y con 3 aciertos | "Aún no" con 2; "Aprobado" con 3 | Alta |
+| CP-14 | HU-07 | Quiz con 2 y con 3 aciertos | "Aún no apruebas" con 2; "Aprobado" con 3 | Alta |
 | CP-15 | HU-07 | Reintentar varias veces seguidas | Se reinicia sin respuestas y sin bloqueo | Media |
 | CP-16 | HU-08 | Despublicar una pregunta del quiz (quedan 4) | "Quiz en preparación" | Media |
 | CP-17 | HU-09 | Inicio en celular de 320 px | Los 5 avisos visibles, sin desplazamiento horizontal | Alta |
@@ -111,7 +111,7 @@ Page Objects: `InicioPage`, `LeccionPage`, `QuizPage`, `LoginPage`, `PreguntasPa
 | E2E-02 | HU-10 | Abrir una lección y responder la práctica mal y luego bien | Retroalimentación, explicación y fuente; reintento | Después |
 | E2E-03 | HU-06, HU-07 | Responder el quiz con 3 aciertos, revisar y enviar | Resumen antes de enviar; "Aprobado"; retroalimentación por pregunta | Núcleo |
 | E2E-04 | HU-06 | Responder 4 de 5 y presionar Enviar | "Sin responder" visible y **ninguna** petición POST a /api/intentos | Núcleo |
-| E2E-05 | HU-07 | Enviar con 2 aciertos y reintentar | "Aún no"; al reintentar, ninguna opción marcada | Después |
+| E2E-05 | HU-07 | Enviar con 2 aciertos y reintentar | "Aún no apruebas"; al reintentar, ninguna opción marcada | Después |
 | E2E-06 | HU-01, HU-03 | Login y creación de una pregunta válida | "Pregunta creada" y la pregunta en la lista | Núcleo |
 | E2E-07 | HU-02 | Abrir /admin/preguntas sin sesión | Redirección al login | Después |
 
