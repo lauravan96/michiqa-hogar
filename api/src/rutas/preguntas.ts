@@ -111,7 +111,7 @@ export function rutasPreguntas(conexion: typeof db): Router {
     WHERE (@leccionId IS NULL OR p.leccion_id = @leccionId)
       AND (@estado IS NULL OR p.estado = @estado)
       AND (@tipo IS NULL OR p.tipo = @tipo)
-    ORDER BY p.orden, p.id
+    ORDER BY p.tipo = 'practica', CASE WHEN p.tipo = 'practica' THEN p.leccion_id END, p.orden, p.id
   `);
   const buscarPregunta = conexion.prepare<[number], PreguntaFila>(`
     SELECT ${columnas}, p.explicacion, p.fuente FROM preguntas AS p WHERE p.id = ?
