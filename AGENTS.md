@@ -40,7 +40,7 @@ La carpeta privado/ (ignorada por Git) tiene notas internas de planeación y ver
 
 ## Catálogo de data-testid
 Inicio: aviso-no-oficial, aviso-no-veterinario, aviso-gratis, aviso-decision-entidad, aviso-sin-datos, enlace-portal-municipal, enlace-capa, ir-lecciones, ir-quiz
-Lecciones: leccion-item-{slug}, leccion-titulo, leccion-contenido, leccion-fuente-{n}, leccion-no-encontrada, practica-enunciado, practica-opcion-{opcionId}, practica-comprobar, practica-retro, practica-reintentar
+Lecciones: leccion-item-{slug}, leccion-titulo, leccion-contenido, leccion-fuente-{n}, leccion-no-encontrada, practica-enunciado, practica-opcion-{opcionId}, practica-comprobar, practica-error, practica-retro, practica-reintentar
 Quiz: quiz-no-disponible, quiz-pregunta-{preguntaId}, quiz-opcion-{opcionId}, quiz-revisar, resumen-item-{preguntaId}, resumen-sin-responder-{preguntaId}, resumen-cambiar-{preguntaId}, quiz-enviar, quiz-error, quiz-conflicto, resultado-puntaje, resultado-estado, retro-{preguntaId}, quiz-reintentar
 Admin sesión: login-usuario, login-contrasena, login-enviar, login-error, login-error-usuario, login-error-contrasena, sesion-vencida, cerrar-sesion
 Admin lista: preguntas-tabla, pregunta-fila-{id}, filtro-leccion, filtro-estado, filtro-tipo, filtros-limpiar, preguntas-vacio, pregunta-nueva, pregunta-editar-{id}, pregunta-eliminar-{id}, confirmar-eliminar, cancelar-eliminar, mensaje-estado

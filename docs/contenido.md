@@ -11,8 +11,8 @@ Las URL de fuentes marcadas como `pendiente` se completan durante la verificaci�
 ## Enlaces oficiales (F1)
 | data-testid | Texto | URL | Estado |
 |---|---|---|---|
-| enlace-portal-municipal | Portal Mascotas Buscan Su Hogar (Alcaldía de Ibagué) | https://mascotas.ibague.gov.co | Por verificar |
-| enlace-capa | CAPA Ibagué en Instagram | https://www.instagram.com/capaibague | Por verificar |
+| enlace-portal-municipal | Portal Mascotas Buscan Su Hogar (Alcaldía de Ibagué) | https://mascotas.ibague.gov.co | Verificado el 2026-12-11 |
+| enlace-capa | CAPA Ibagué en Instagram | https://www.instagram.com/capaibague | Verificado el 2026-12-11 |
 
 ## Avisos (F1)
 - aviso-no-oficial: Michi Hogar Ibagué es una iniciativa personal y no oficial. No tiene vínculo con la Alcaldía de Ibagué ni con el CAPA.
