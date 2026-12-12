@@ -13,6 +13,7 @@ Convención: JSON en camelCase, SQL en snake_case.
 | D4 | Contenido de lecciones en texto plano, párrafos separados por línea en blanco, sin HTML | Evita XSS y no requiere editor |
 | D5 | PRAGMA foreign_keys = ON al abrir la base | SQLite trae las llaves foráneas desactivadas por defecto |
 | D6 | "Exactamente 1 opción correcta" se valida en la API | SQLite no puede validarlo entre filas con CHECK; se comprueba con SQL en las pruebas |
+| D7 | IDs de preguntas y opciones con AUTOINCREMENT | SQLite reutiliza el ID más alto si se borra; con AUTOINCREMENT un ID nunca se repite, así un quiz cargado antes de una edición no puede apuntar a contenido nuevo (R5) |
 
 ## Esquema SQLite
 ```sql
@@ -45,7 +46,7 @@ CREATE TABLE fuentes_leccion (
 );
 
 CREATE TABLE preguntas (
-  id             INTEGER PRIMARY KEY,
+  id             INTEGER PRIMARY KEY AUTOINCREMENT,
   leccion_id     INTEGER NOT NULL REFERENCES lecciones(id),
   tipo           TEXT    NOT NULL CHECK (tipo IN ('practica','quiz')),
   enunciado      TEXT    NOT NULL CHECK (length(trim(enunciado)) BETWEEN 10 AND 300),
@@ -58,7 +59,7 @@ CREATE TABLE preguntas (
 );
 
 CREATE TABLE opciones (
-  id          INTEGER PRIMARY KEY,
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
   pregunta_id INTEGER NOT NULL REFERENCES preguntas(id) ON DELETE CASCADE,
   texto       TEXT    NOT NULL CHECK (length(trim(texto)) BETWEEN 1 AND 150),
   es_correcta INTEGER NOT NULL CHECK (es_correcta IN (0,1)),

@@ -27,7 +27,7 @@ CREATE TABLE fuentes_leccion (
 );
 
 CREATE TABLE preguntas (
-  id             INTEGER PRIMARY KEY,
+  id             INTEGER PRIMARY KEY AUTOINCREMENT,
   leccion_id     INTEGER NOT NULL REFERENCES lecciones(id),
   tipo           TEXT    NOT NULL CHECK (tipo IN ('practica','quiz')),
   enunciado      TEXT    NOT NULL CHECK (length(trim(enunciado)) BETWEEN 10 AND 300),
@@ -40,7 +40,7 @@ CREATE TABLE preguntas (
 );
 
 CREATE TABLE opciones (
-  id          INTEGER PRIMARY KEY,
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
   pregunta_id INTEGER NOT NULL REFERENCES preguntas(id) ON DELETE CASCADE,
   texto       TEXT    NOT NULL CHECK (length(trim(texto)) BETWEEN 1 AND 150),
   es_correcta INTEGER NOT NULL CHECK (es_correcta IN (0,1)),
