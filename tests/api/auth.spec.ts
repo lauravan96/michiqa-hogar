@@ -1,6 +1,7 @@
 import { expect } from '@playwright/test';
 import jwt from 'jsonwebtoken';
-import { credenciales, esperarError, idInexistente, test, variablePrueba } from './fixtures.ts';
+import { credenciales, test, variablePrueba } from '../fixtures.ts';
+import { esperarError, idInexistente } from './fixtures.ts';
 
 test('API-05 · login válido, recorte de espacios y sesión de ocho horas', async ({ request }) => {
   const { usuario, contrasena } = credenciales();

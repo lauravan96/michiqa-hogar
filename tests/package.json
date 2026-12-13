@@ -3,11 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "playwright test --project escritorio --project movil",
+    "test": "playwright test --project escritorio --grep-invert A11Y-",
     "typecheck": "tsc --noEmit",
     "report": "playwright show-report ../playwright-report"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.56.0"
   }
 }

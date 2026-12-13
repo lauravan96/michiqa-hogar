@@ -1,7 +1,8 @@
 import { expect } from '@playwright/test';
 import { preguntaPrueba } from '../data/preguntas.ts';
 import { columnasDe, conteoIntentos, respuestasDe } from '../utils/db.ts';
-import { crearPregunta, esperarError, idInexistente, leerQuiz, responderQuiz, test } from './fixtures.ts';
+import { test } from '../fixtures.ts';
+import { crearPregunta, esperarError, idInexistente, leerQuiz, responderQuiz } from './fixtures.ts';
 
 test('API-01 · el quiz publica cinco preguntas y solo los datos necesarios para responder', async ({ request }) => {
   const quiz = await leerQuiz(request);

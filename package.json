@@ -13,7 +13,7 @@
     "test": "npm exec --workspace tests -- playwright test",
     "test:api": "npm exec --workspace tests -- playwright test --project api",
     "test:e2e": "npm run test --workspace tests",
-    "test:a11y": "node -e \"console.log('Las pruebas automatizadas de accesibilidad todavía están pendientes.'); process.exit(1)\"",
+    "test:a11y": "npm exec --workspace tests -- playwright test --project escritorio --project movil --grep A11Y-",
     "report": "npm run report --workspace tests"
   },
   "devDependencies": {

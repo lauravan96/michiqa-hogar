@@ -1,7 +1,8 @@
 import { expect, type APIRequestContext } from '@playwright/test';
 import { limitesPregunta, preguntaPrueba } from '../data/preguntas.ts';
 import { conteoPreguntasYOpciones } from '../utils/db.ts';
-import { crearPregunta, esperarError, idInexistente, leerQuiz, responderQuiz, test, type PreguntaAdmin } from './fixtures.ts';
+import { test } from '../fixtures.ts';
+import { crearPregunta, esperarError, idInexistente, leerQuiz, responderQuiz, type PreguntaAdmin } from './fixtures.ts';
 
 for (const { caso, cambios, error, guardado } of limitesPregunta) {
   test(`API-07${error ? ' / SQL-07' : ''} · ${caso}`, async ({ admin }) => {
