@@ -1,4 +1,5 @@
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from '../fixtures.ts';
 
 test('carga el inicio y consulta la salud de la API', async ({ page, request }) => {
   const inicio = await page.goto('/');

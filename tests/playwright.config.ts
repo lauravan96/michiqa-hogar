@@ -15,8 +15,12 @@ export default defineConfig({
   use: { baseURL },
   globalSetup: './servidor.ts',
   projects: [
-    { name: 'escritorio', testDir: './e2e', use: { ...devices['Desktop Chrome'] } },
-    { name: 'movil', testDir: './e2e', use: { ...devices['Pixel 7'] } },
+    {
+      name: 'escritorio',
+      testMatch: ['**/e2e/**/*.spec.ts', '**/a11y/**/*.spec.ts'],
+      use: { ...devices['Desktop Chrome'] },
+    },
+    { name: 'movil', testDir: './a11y', use: { ...devices['Pixel 7'] } },
     { name: 'api', testDir: './api' },
   ],
 });
