@@ -6,7 +6,7 @@ const raiz = new URL('..', import.meta.url);
 
 export default defineConfig({
   forbidOnly: !!process.env.CI,
-  testDir: './e2e',
+  workers: 1,
   outputDir: fileURLToPath(new URL('test-results', raiz)),
   reporter: [
     ['list'],
@@ -15,7 +15,8 @@ export default defineConfig({
   use: { baseURL },
   globalSetup: './servidor.ts',
   projects: [
-    { name: 'escritorio', use: { ...devices['Desktop Chrome'] } },
-    { name: 'movil', use: { ...devices['Pixel 7'] } },
+    { name: 'escritorio', testDir: './e2e', use: { ...devices['Desktop Chrome'] } },
+    { name: 'movil', testDir: './e2e', use: { ...devices['Pixel 7'] } },
+    { name: 'api', testDir: './api' },
   ],
 });

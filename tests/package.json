@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "playwright test",
+    "test": "playwright test --project escritorio --project movil",
     "typecheck": "tsc --noEmit",
     "report": "playwright show-report ../playwright-report"
   },

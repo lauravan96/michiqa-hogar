@@ -10,8 +10,8 @@
     "build": "npm run build --workspace api --workspace web",
     "typecheck": "npm run typecheck --workspaces",
     "db:reset": "npm run db:reset --workspace api",
-    "test": "npm run test:e2e",
-    "test:api": "node -e \"console.log('La suite de API está pendiente. La prueba de humo de npm test ya verifica /api/salud.'); process.exit(1)\"",
+    "test": "npm exec --workspace tests -- playwright test",
+    "test:api": "npm exec --workspace tests -- playwright test --project api",
     "test:e2e": "npm run test --workspace tests",
     "test:a11y": "node -e \"console.log('Las pruebas automatizadas de accesibilidad todavía están pendientes.'); process.exit(1)\"",
     "report": "npm run report --workspace tests"

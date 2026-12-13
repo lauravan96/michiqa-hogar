@@ -14,6 +14,7 @@ async function iniciarDesarrollo(): Promise<() => Promise<void>> {
     // En modo middleware, Vite deja que este proceso coordine el cierre por señales.
     const servidorVite = await createViteServer({
       root: fileURLToPath(new URL('.', import.meta.url)),
+      envDir: process.env.MICHIQA_DB_PRUEBAS ? false : undefined,
       server: { middlewareMode: { server: web }, hmr: { server: web } },
     });
     vite = servidorVite;
